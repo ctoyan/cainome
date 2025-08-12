@@ -51,6 +51,8 @@ impl CairoEnum {
 
         let name_str = &composite.type_name_or_alias();
         let enum_name = utils::str_to_ident(name_str);
+        let ccs = utils::cainome_cairo_serde();
+        let snrs_types = utils::snrs_types();
 
         let mut serialized_sizes: Vec<TokenStream2> = vec![];
         let mut serializations: Vec<TokenStream2> = vec![];
@@ -132,13 +134,13 @@ impl CairoEnum {
                     }
                 }
 
-                fn cairo_serialize(__rust: &Self::RustType) -> Vec<starknet::core::types::Felt> {
+                fn cairo_serialize(__rust: &Self::RustType) -> Vec<#snrs_types::Felt> {
                     match __rust {
                         #(#serializations),*
                     }
                 }
 
-                fn cairo_deserialize(__felts: &[starknet::core::types::Felt], __offset: usize) -> #ccs::Result<Self::RustType> {
+                fn cairo_deserialize(__felts: &[#snrs_types::Felt], __offset: usize) -> #ccs::Result<Self::RustType> {
                     let __f = __felts[__offset];
                     let __index = u128::from_be_bytes(__f.to_bytes_be()[16..].try_into().unwrap());
 

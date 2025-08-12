@@ -141,7 +141,7 @@ impl CairoStruct {
                 impl #struct_name {
                     pub fn event_selector() -> #snrs_types::Felt {
                         // Ok to unwrap since the event name comes from the ABI, which is already validated.
-                        #snrs_utils::get_selector_from_name(#struct_name_str).unwrap()
+                        starknet_core::utils::get_selector_from_name(#struct_name_str).unwrap()
                     }
 
                     pub fn event_name() -> &'static str {

@@ -264,7 +264,6 @@ pub fn abi_to_tokenstream(
         ));
     }
 
-    let mut reader_views = vec![];
     let mut views = vec![];
     let mut externals = vec![];
 
@@ -285,7 +284,6 @@ pub fn abi_to_tokenstream(
         let f = f.to_function().expect("function expected");
         match f.state_mutability {
             StateMutability::View => {
-                reader_views.push(CairoFunction::expand(f, true, execution_version));
                 views.push(CairoFunction::expand(f, false, execution_version));
             }
             StateMutability::External => {
@@ -294,16 +292,10 @@ pub fn abi_to_tokenstream(
         }
     }
 
-    let reader = utils::str_to_ident(format!("{}Reader", contract_name).as_str());
-
     tokens.push(quote! {
-        impl<A: starknet::accounts::ConnectedAccount + Sync> #contract_name<A> {
+        impl #contract_name {
             #(#views)*
             #(#externals)*
-        }
-
-        impl<P: starknet::providers::Provider + Sync> #reader<P> {
-            #(#reader_views)*
         }
     });
 

@@ -23,17 +23,13 @@ use crate::ExecutionVersion;
 
 impl ExecutionVersion {
     pub fn get_type_str(&self) -> String {
-        match self {
-            ExecutionVersion::V1 => "starknet::accounts::ExecutionV1<A>".to_string(),
-            ExecutionVersion::V3 => "starknet::accounts::ExecutionV3<A>".to_string(),
-        }
+        // Remove execution functionality
+        "()".to_string()
     }
 
     pub fn get_call_str(&self) -> TokenStream2 {
-        match self {
-            ExecutionVersion::V1 => quote!(self.account.execute_v1(vec![__call])),
-            ExecutionVersion::V3 => quote!(self.account.execute_v3(vec![__call])),
-        }
+        // Remove execution functionality
+        quote!(())
     }
 }
 
@@ -96,6 +92,7 @@ impl CairoFunction {
         };
 
         let ccs = utils::cainome_cairo_serde();
+        let snrs_types = utils::snrs_types();
 
         match &func.state_mutability {
             StateMutability::View => quote! {
@@ -104,22 +101,14 @@ impl CairoFunction {
                 pub fn #func_name_ident(
                     &self,
                     #(#inputs),*
-                ) -> #ccs::call::FCall<#type_param, #out_type> {
+                ) -> Vec<#snrs_types::Felt> {
                     use #ccs::CairoSerde;
 
                     let mut __calldata = vec![];
                     #(#serializations)*
 
-                    let __call = starknet::core::types::FunctionCall {
-                        contract_address: self.address,
-                        entry_point_selector: starknet::macros::selector!(#func_name),
-                        calldata: __calldata,
-                    };
-
-                    #ccs::call::FCall::new(
-                        __call,
-                        self.provider(),
-                    )
+                    // Return serialized calldata only (no blockchain interaction)
+                    __calldata
                 }
             },
             StateMutability::External => {
@@ -140,15 +129,15 @@ impl CairoFunction {
                     pub fn #func_name_call(
                         &self,
                         #(#inputs),*
-                    ) -> starknet::core::types::Call {
+                    ) -> starknet_core::types::Call {
                         use #ccs::CairoSerde;
 
                         let mut __calldata = vec![];
                         #(#serializations)*
 
-                        starknet::core::types::Call {
+                        starknet_core::types::Call {
                             to: self.address,
-                            selector: starknet::macros::selector!(#func_name),
+                            selector: starknet_core::utils::get_selector_from_name(#func_name).unwrap(),
                             calldata: __calldata,
                         }
                     }
@@ -158,19 +147,20 @@ impl CairoFunction {
                     pub fn #func_name_ident(
                         &self,
                         #(#inputs),*
-                    ) -> #exec_type {
+                    ) -> Vec<#snrs_types::Felt> {
                         use #ccs::CairoSerde;
 
                         let mut __calldata = vec![];
                         #(#serializations)*
 
-                        let __call = starknet::core::types::Call {
+                        let __call = starknet_core::types::Call {
                             to: self.address,
-                            selector: starknet::macros::selector!(#func_name),
-                            calldata: __calldata,
+                            selector: starknet_core::utils::get_selector_from_name(#func_name).unwrap(),
+                            calldata: __calldata.clone(),
                         };
 
-                        #exec_call
+                        // Return serialized calldata only (no blockchain execution)
+                        __calldata
                     }
                 }
             }
