@@ -38,10 +38,10 @@ async fn main() -> CainomeCliResult<()> {
         }
 
         ret
-    } else if let (Some(name), Some(address), Some(url)) =
+    } else if let (Some(_name), Some(_address), Some(_url)) =
         (args.contract_name, args.contract_address, args.rpc_url)
     {
-        vec![ContractParser::from_chain(&name, address, url, &parser_config.type_aliases).await?]
+        return Err(Error::Other("Blockchain interaction features removed - use ABI files only for serialization focus".to_string()))
     } else {
         panic!("Invalid arguments: no contracts to be parsed");
     };

@@ -25,19 +25,11 @@ pub fn str_to_litint(str_in: &str) -> LitInt {
 }
 
 pub fn snrs_types() -> Type {
-    str_to_type("starknet::core::types")
+    str_to_type("starknet_core::types")
 }
 
 pub fn snrs_utils() -> Type {
-    str_to_type("starknet::core::utils")
-}
-
-pub fn snrs_accounts() -> Type {
-    str_to_type("starknet::accounts")
-}
-
-pub fn snrs_providers() -> Type {
-    str_to_type("starknet::providers")
+    str_to_type("starknet_core::utils")
 }
 
 pub fn cainome_cairo_serde() -> Type {
@@ -51,7 +43,7 @@ pub fn cainome_cairo_serde_path() -> String {
 
 #[inline]
 pub fn starknet_rs_types_path() -> String {
-    String::from("starknet::core::types")
+    String::from("starknet_core::types")
 }
 
 #[derive(Debug, PartialEq)]

@@ -1,6 +1,6 @@
 use super::CairoSerde;
 
-use starknet::{core::types::Felt, providers::ProviderError};
+use starknet_core::types::Felt;
 
 /// Cairo types result.
 pub type Result<T> = core::result::Result<T, Error>;
@@ -14,8 +14,6 @@ pub enum Error {
     Serialize(String),
     #[error("Error during deserialization {0:?}.")]
     Deserialize(String),
-    #[error("Provider errror {0:?}.")]
-    Provider(#[from] ProviderError),
     #[error("Bytes31 out of range.")]
     Bytes31OutOfRange,
     #[error("NonZero that is zero")]

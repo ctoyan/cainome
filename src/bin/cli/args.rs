@@ -3,7 +3,7 @@
 use cainome_rs::ExecutionVersion;
 use camino::Utf8PathBuf;
 use clap::{Args, Parser};
-use starknet::core::types::Felt;
+use starknet_core::types::Felt;
 use url::Url;
 
 use crate::plugins::PluginManager;

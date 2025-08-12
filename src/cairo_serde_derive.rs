@@ -6,8 +6,7 @@ mod tests {
 
     use cainome_cairo_serde::CairoSerde;
     use cainome_cairo_serde_derive::CairoSerde;
-    use starknet::macros::felt;
-    use starknet_types_core::felt::Felt;
+    use starknet_core::types::Felt;
 
     #[derive(Debug, CairoSerde, PartialEq)]
     struct ExampleSimple {
@@ -50,13 +49,13 @@ mod tests {
         assert_eq!(
             serialized,
             vec![
-                felt!("1"),
-                felt!("2"),
-                felt!("2"),
-                felt!("3"),
-                felt!("4"),
-                felt!("1"),
-                felt!("1"),
+                Felt::from(1u8),
+                Felt::from(2u8),
+                Felt::from(2u8),
+                Felt::from(3u8),
+                Felt::from(4u8),
+                Felt::from(1u8),
+                Felt::from(1u8),
             ]
         );
 
@@ -91,18 +90,18 @@ mod tests {
         assert_eq!(
             serialized,
             vec![
-                felt!("3"),
-                felt!("1"),
-                felt!("2"),
-                felt!("2"),
-                felt!("3"),
-                felt!("4"),
-                felt!("1"),
-                felt!("1"),
-                felt!("2"),
-                felt!("2"),
-                felt!("3"),
-                felt!("4"),
+                Felt::from(3u8),
+                Felt::from(1u8),
+                Felt::from(2u8),
+                Felt::from(2u8),
+                Felt::from(3u8),
+                Felt::from(4u8),
+                Felt::from(1u8),
+                Felt::from(1u8),
+                Felt::from(2u8),
+                Felt::from(2u8),
+                Felt::from(3u8),
+                Felt::from(4u8),
             ]
         );
 
@@ -125,51 +124,51 @@ mod tests {
     fn test_derive_enum_variants() {
         assert_eq!(
             CountEnum::cairo_serialize(&CountEnum::Zero),
-            vec![felt!("0")]
+            vec![Felt::from(0u8)]
         );
         assert_eq!(
             CountEnum::cairo_serialize(&CountEnum::One),
-            vec![felt!("1")]
+            vec![Felt::from(1u8)]
         );
         assert_eq!(
             CountEnum::cairo_serialize(&CountEnum::Two),
-            vec![felt!("2")]
+            vec![Felt::from(2u8)]
         );
         assert_eq!(
             CountEnum::cairo_serialize(&CountEnum::Three),
-            vec![felt!("3")]
+            vec![Felt::from(3u8)]
         );
         assert_eq!(
             CountEnum::cairo_serialize(&CountEnum::Four),
-            vec![felt!("4")]
+            vec![Felt::from(4u8)]
         );
         assert_eq!(
             CountEnum::cairo_serialize(&CountEnum::Five),
-            vec![felt!("5")]
+            vec![Felt::from(5u8)]
         );
 
         assert_eq!(
-            CountEnum::cairo_deserialize(&[felt!("0")], 0).unwrap(),
+            CountEnum::cairo_deserialize(&[Felt::from(0u8)], 0).unwrap(),
             CountEnum::Zero
         );
         assert_eq!(
-            CountEnum::cairo_deserialize(&[felt!("1")], 0).unwrap(),
+            CountEnum::cairo_deserialize(&[Felt::from(1u8)], 0).unwrap(),
             CountEnum::One
         );
         assert_eq!(
-            CountEnum::cairo_deserialize(&[felt!("2")], 0).unwrap(),
+            CountEnum::cairo_deserialize(&[Felt::from(2u8)], 0).unwrap(),
             CountEnum::Two
         );
         assert_eq!(
-            CountEnum::cairo_deserialize(&[felt!("3")], 0).unwrap(),
+            CountEnum::cairo_deserialize(&[Felt::from(3u8)], 0).unwrap(),
             CountEnum::Three
         );
         assert_eq!(
-            CountEnum::cairo_deserialize(&[felt!("4")], 0).unwrap(),
+            CountEnum::cairo_deserialize(&[Felt::from(4u8)], 0).unwrap(),
             CountEnum::Four
         );
         assert_eq!(
-            CountEnum::cairo_deserialize(&[felt!("5")], 0).unwrap(),
+            CountEnum::cairo_deserialize(&[Felt::from(5u8)], 0).unwrap(),
             CountEnum::Five
         );
     }

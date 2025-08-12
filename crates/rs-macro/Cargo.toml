@@ -19,7 +19,7 @@ proc-macro = true
 
 [dependencies]
 anyhow.workspace = true         
-starknet.workspace = true
+starknet-core.workspace = true
 cainome-cairo-serde.workspace = true
 cainome-parser.workspace = true
 cainome-rs.workspace = true

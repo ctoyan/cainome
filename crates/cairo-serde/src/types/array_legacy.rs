@@ -1,6 +1,6 @@
 //! Dedicated struct for cairo 0 arrays, where len is not prefixed.
 use crate::{CairoSerde, Error, Result};
-use starknet::core::types::Felt;
+use starknet_core::types::Felt;
 
 #[derive(Debug, Clone, PartialEq, PartialOrd, serde::Serialize, serde::Deserialize)]
 pub struct CairoArrayLegacy<T>(pub Vec<T>);
@@ -83,17 +83,16 @@ where
 #[cfg(test)]
 mod tests {
     use super::*;
-    use starknet::macros::felt;
 
     #[test]
     fn array_offset_len_ok() {
-        let serialized = vec![felt!("4"), felt!("1"), felt!("2"), felt!("3"), felt!("4")];
+        let serialized = vec![Felt::from(4u8), Felt::from(1u8), Felt::from(2u8), Felt::from(3u8), Felt::from(4u8)];
         let a = CairoArrayLegacy::<Felt>::cairo_deserialize(&serialized, 1).unwrap();
         assert_eq!(a.len(), 4);
-        assert_eq!(a.0[0], felt!("1"));
-        assert_eq!(a.0[1], felt!("2"));
-        assert_eq!(a.0[2], felt!("3"));
-        assert_eq!(a.0[3], felt!("4"));
+        assert_eq!(a.0[0], Felt::from(1u8));
+        assert_eq!(a.0[1], Felt::from(2u8));
+        assert_eq!(a.0[2], Felt::from(3u8));
+        assert_eq!(a.0[3], Felt::from(4u8));
     }
 
     #[test]

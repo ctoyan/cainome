@@ -5,10 +5,7 @@ use std::collections::HashMap;
 use std::fs;
 use url::Url;
 
-use starknet::{
-    core::types::{BlockId, BlockTag, ContractClass, Felt},
-    providers::{jsonrpc::HttpTransport, AnyProvider, JsonRpcClient, Provider},
-};
+use starknet_core::types::{ContractClass, Felt};
 
 use crate::error::{CainomeCliResult, Error};
 
@@ -149,35 +146,6 @@ impl ContractParser {
         Ok(contracts)
     }
 
-    pub async fn from_chain(
-        name: &str,
-        address: Felt,
-        rpc_url: Url,
-        type_aliases: &HashMap<String, String>,
-    ) -> CainomeCliResult<ContractData> {
-        let provider = AnyProvider::JsonRpcHttp(JsonRpcClient::new(HttpTransport::new(rpc_url)));
-
-        let class = provider
-            .get_class_at(BlockId::Tag(BlockTag::Latest), address)
-            .await?;
-
-        match class {
-            ContractClass::Sierra(sierra) => {
-                match AbiParser::tokens_from_abi_string(&sierra.abi, type_aliases) {
-                    Ok(tokens) => Ok(ContractData {
-                        name: name.to_string(),
-                        origin: ContractOrigin::FetchedFromChain(address),
-                        tokens,
-                    }),
-                    Err(e) => Err(Error::Other(format!(
-                        "Error parsing ABI from address {:#x}: {:?}",
-                        address, e
-                    ))),
-                }
-            }
-            ContractClass::Legacy(_) => Err(Error::Other(
-                "Legacy class is not supported yet".to_string(),
-            )),
-        }
-    }
+    // NOTE: Blockchain interaction functionality removed
+    // pub async fn from_chain(...) removed for serialization-only focus
 }
